@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>မင်္ဂလာဖိတ်ကြားလွှာ | Htet Min Maw &amp; Nan Nay Chi Kyaw</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Great+Vibes&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg-blue-soft: #F3F8FD;
+            --bg-blue-tint: #E6F0FA;
+            --blue-deep: #1E4D7B;
+            --blue-mid: #3B76A8;
+            --gold-accent: #C59B27;
+            --text-dark: #1F3244;
+            --text-muted: #526B82;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Padauk', sans-serif;
+            background-color: #DCE9F5;
+            color: var(--text-dark);
+            line-height: 1.9;
+            overflow-x: hidden;
+        }
+
+        /* Mobile Container */
+        .app-container {
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: var(--bg-blue-soft);
+            min-height: 100vh;
+            box-shadow: 0 10px 40px rgba(30, 77, 123, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Floating Music Button */
+        #music-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 900;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue-deep), var(--blue-mid));
+            color: #FFFFFF;
+            border: 2px solid var(--gold-accent);
+            box-shadow: 0 6px 18px rgba(30, 77, 123, 0.35);
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* Cover Scroll Screen */
+        #scroll-cover {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            height: 100vh;
+            background: radial-gradient(circle at center, #FFFFFF 0%, #E1EFFB 100%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+            transition: opacity 0.9s ease, visibility 0.9s ease;
+            border: 8px double var(--blue-mid);
+        }
+
+        #scroll-cover.opened {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .royal-crest {
+            font-size: 34px;
+            color: var(--gold-accent);
+            margin-bottom: 8px;
+        }
+
+        .cover-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: 3px;
+            font-size: 13px;
+            color: var(--blue-mid);
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .cover-names {
+            font-family: 'Great Vibes', cursive;
+            font-size: 38px;
+            color: var(--blue-deep);
+            line-height: 1.3;
+            margin: 14px 0;
+        }
+
+        .scroll-btn {
+            margin-top: 30px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: pulse 2s infinite;
+        }
+
+        .scroll-graphic {
+            width: 195px;
+            height: 46px;
+            background: linear-gradient(90deg, #1E4D7B 0%, #4A89C2 20%, #DDF0FF 50%, #4A89C2 80%, #1E4D7B 100%);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(30, 77, 123, 0.3);
+            border: 2px solid var(--gold-accent);
+            color: #FFFFFF;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .tap-hint {
+            margin-top: 12px;
+            font-size: 13px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+
+        /* Main Invitation Sections */
+        section {
+            padding: 45px 22px;
+            text-align: center;
+            position: relative;
+        }
+
+        .ornament {
+            color: var(--gold-accent);
+            font-size: 20px;
+            margin: 10px 0;
+            letter-spacing: 6px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(to bottom, #E3F0FC, var(--bg-blue-soft));
+            padding-top: 55px;
+            border-bottom: 1px solid rgba(59, 118, 168, 0.2);
+        }
+
+        .en-header {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 14px;
+            letter-spacing: 3px;
+            color: var(--blue-mid);
+            text-transform: uppercase;
+        }
+
+        .hero-names {
+            font-family: 'Great Vibes', cursive;
+            font-size: 36px;
+            color: var(--blue-deep);
+            margin: 18px 0;
+            line-height: 1.35;
+        }
+
+        .hero-photo-frame {
+            width: 100%;
+            max-width: 360px;
+            margin: 22px auto;
+            border-radius: 24px;
+            padding: 7px;
+            background: linear-gradient(135deg, var(--gold-accent), #F6E29C, var(--blue-mid));
+            box-shadow: 0 12px 28px rgba(30, 77, 123, 0.14);
+        }
+
+        .hero-photo-frame img {
+            width: 100%;
+            height: auto;
+            max-height: 460px;
+            object-fit: cover;
+            border-radius: 18px;
+            display: block;
+        }
+
+        .save-date-box {
+            margin-top: 20px;
+        }
+
+        .save-date-box .date-big {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--blue-deep);
+            letter-spacing: 2px;
+        }
+
+        /* Royal Burmese Formal Invitation Card */
+        .formal-card {
+            background-color: #FFFFFF;
+            margin: 15px 4px;
+            padding: 35px 20px;
+            border: 2px solid var(--blue-mid);
+            outline: 1px solid var(--gold-accent);
+            outline-offset: -6px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(30, 77, 123, 0.08);
+        }
+
+        .royal-heading {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--blue-deep);
+            margin-bottom: 16px;
+        }
+
+        .parents-block {
+            font-size: 15.5px;
+            margin-bottom: 14px;
+            color: var(--text-dark);
+        }
+
+        .couple-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--blue-mid);
+            margin: 6px 0 16px;
+        }
+
+        .invite-verse {
+            margin-top: 20px;
+            font-size: 15.5px;
+            color: var(--text-dark);
+            line-height: 2.1;
+        }
+
+        /* Event Details */
+        .event-section {
+            background-color: var(--bg-blue-tint);
+            border-top: 1px solid rgba(59, 118, 168, 0.2);
+            border-bottom: 1px solid rgba(59, 118, 168, 0.2);
+        }
+
+        .detail-item {
+            margin: 22px 0;
+        }
+
+        .detail-label {
+            font-size: 13px;
+            color: var(--blue-mid);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .detail-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--blue-deep);
+            margin-top: 4px;
+        }
+
+        /* Countdown Timer */
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .time-box {
+            background: #FFFFFF;
+            border: 1.5px solid var(--blue-mid);
+            border-radius: 10px;
+            padding: 12px 5px;
+        }
+
+        .time-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--blue-deep);
+            display: block;
+        }
+
+        .time-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        /* Single Full-Width Photo Gallery */
+        .gallery-list {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            margin-top: 20px;
+        }
+
+        .single-photo-card {
+            background: #FFFFFF;
+            padding: 8px;
+            border-radius: 18px;
+            border: 1px solid rgba(59, 118, 168, 0.25);
+            box-shadow: 0 8px 20px rgba(30, 77, 123, 0.09);
+        }
+
+        .single-photo-card img {
+            width: 100%;
+            height: auto;
+            max-height: 520px;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+        }
+
+        /* Map & Gift Section */
+        .btn-blue {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 11px 26px;
+            background: linear-gradient(135deg, var(--blue-deep), var(--blue-mid));
+            color: #FFFFFF;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(30, 77, 123, 0.28);
+        }
+
+        .qr-card {
+            background: #FFFFFF;
+            max-width: 270px;
+            margin: 22px auto 0;
+            padding: 18px;
+            border-radius: 16px;
+            border: 1.5px solid var(--blue-mid);
+            box-shadow: 0 8px 24px rgba(30, 77, 123, 0.08);
+        }
+
+        .qr-card img {
+            width: 100%;
+            border-radius: 8px;
+            display: block;
+        }
+
+        footer {
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            background-color: #DCEAF7;
+        }
+    </style>
+</head>
+<body>
+
+<audio id="bg-music" loop preload="auto">
+    <source src="/wedding-song.mp3" type="audio/mpeg" />
+</audio>
+
+<button id="music-toggle" type="button" title="Music On/Off">🎵</button>
+
+<div class="app-container">
+
+    <!-- ၁။ အဖွင့် ရွှေလိပ်စာ မျက်နှာပြင် -->
+    <div id="scroll-cover">
+        <div class="royal-crest">❖ ❧ ❖</div>
+        <div class="cover-subtitle">Royal Wedding Invitation</div>
+        <p style="font-size: 15px; color: var(--text-muted);">မင်္ဂလာအခါတော်ပေး ဖိတ်ကြားလွှာ</p>
+
+        <div class="cover-names">
+            Htet Min Maw<br />
+            <span style="font-size: 24px; color: var(--gold-accent);">&amp;</span><br />
+            Nan Nay Chi Kyaw
+        </div>
+
+        <div class="scroll-btn" id="open-scroll-btn">
+            <div class="scroll-graphic">ရွှေလိပ်စာအား ဖွင့်လှစ်ရန်</div>
+            <div class="tap-hint">Tap the scroll to open</div>
+        </div>
+    </div>
+
+    <!-- ၂။ ပင်မ ဖိတ်စာမျက်နှာ -->
+    <section class="hero">
+        <div class="en-header">Together With Their Families</div>
+        <div class="ornament">~ ❖ ~</div>
+
+        <div class="hero-names">
+            Htet Min Maw<br />
+            <span style="font-size: 24px; color: var(--gold-accent);">&amp;</span><br />
+            Nan Nay Chi Kyaw
+        </div>
+
+        <div class="hero-photo-frame">
+            <img src="https://i.postimg.cc/vTNGdkjD/039-Montana-Destination-Wedding-Montana-wedding-planner-Anita-Cris-2313-websize.jpg" alt="Couple Main Photo" />
+        </div>
+
+        <div class="save-date-box">
+            <div class="en-header">Save The Date</div>
+            <div class="date-big">01 . 11 . 2027</div>
+            <p style="font-size: 15px; color: var(--text-muted);">သီရိရတနာခန်းမ</p>
+        </div>
+    </section>
+
+    <!-- ၃။ နန်းဆန်သော မြန်မာမင်္ဂလာဖိတ်ကြားလွှာ စာသား -->
+    <section style="padding: 25px 16px;">
+        <div class="formal-card">
+            <div class="royal-heading">မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ</div>
+            <div class="ornament">❖ ❧ ❖</div>
+
+            <div class="parents-block">
+                <strong>ဦးကျော်ဠေး + ဒေါ်မီမီထား</strong><br />
+                တို့၏ ချစ်လှစွာသော သားရတနာ
+            </div>
+            <div class="couple-title">Htet Min Maw</div>
+
+            <div style="color: var(--blue-deep); font-weight: bold; margin: 8px 0;">နှင့်</div>
+
+            <div class="parents-block">
+                <strong>ဦးလှဝင်း + ဒေါ်ကေသီနွယ်</strong><br />
+                တို့၏ ချစ်လှစွာသော သမီးရတနာ
+            </div>
+            <div class="couple-title">Nan Nay Chi Kyaw</div>
+
+            <div class="ornament">• • •</div>
+
+            <div class="invite-verse">
+                တို့၏ <strong>မင်္ဂလာဧည့်ခံပွဲ အခမ်းအနား</strong> သို့<br />
+                ကြွရောက်ချီးမြှင့် ပေးပါရန်<br />
+                နှစ်ဖက်သော မိဘများနှင့်တကွ<br />
+                ကျွန်တော်၊ ကျွန်မတို့မှ<br />
+                ရိုသေလေးမြတ်စွာ ဖိတ်ကြားအပ်ပါသည်။
+            </div>
+        </div>
+    </section>
+
+    <!-- ၄။ အခမ်းအနား အချိန်၊ နေရာ နှင့် Countdown -->
+    <section class="event-section">
+        <div class="en-header">Wedding Ceremony</div>
+        <h2 style="font-size: 21px; color: var(--blue-deep); margin-top: 5px;">မင်္ဂလာအခမ်းအနား အစီအစဉ်</h2>
+        <div class="ornament">~ ❖ ~</div>
+
+        <div class="detail-item">
+            <div class="detail-label">မင်္ဂလာရက်မြတ် (DATE)</div>
+            <div class="detail-value">၂၀၂၇ ခုနှစ်၊ နိုဝင်ဘာလ (၁) ရက်</div>
+            <div style="font-size: 14px; color: var(--text-muted);">တနင်္လာနေ့ (1 . 11 . 2027)</div>
+        </div>
+
+        <div class="detail-item">
+            <div class="detail-label">မင်္ဂလာအချိန် (TIME)</div>
+            <div class="detail-value">နံနက် (၈:၀၀) နာရီ မှ မွန်းတည့် (၁၂:၀၀) နာရီ အထိ</div>
+        </div>
+
+        <div class="detail-item">
+            <div class="detail-label">မင်္ဂလာခန်းမ (VENUE)</div>
+            <div class="detail-value">သီရိရတနာခန်းမ</div>
+        </div>
+
+        <!-- Live Countdown -->
+        <div style="margin-top: 30px;">
+            <div class="en-header">We Become Family In</div>
+            <div class="countdown-grid">
+                <div class="time-box"><span class="time-num" id="days">00</span><span class="time-label">Days</span></div>
+                <div class="time-box"><span class="time-num" id="hours">00</span><span class="time-label">Hours</span></div>
+                <div class="time-box"><span class="time-num" id="mins">00</span><span class="time-label">Mins</span></div>
+                <div class="time-box"><span class="time-num" id="secs">00</span><span class="time-label">Secs</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ၅။ အမှတ်တရ ပုံရိပ်များ (တစ်ပုံချင်းစီ အပြည့်ပြ) -->
+    <section>
+        <div class="en-header">Our Sweet Memories</div>
+        <h2 style="font-size: 20px; color: var(--blue-deep); margin-top: 4px;">အမှတ်တရ ပုံရိပ်လွှာများ</h2>
+        <div class="ornament">~ ❖ ~</div>
+
+        <div class="gallery-list">
+            <div class="single-photo-card">
+                <img src="https://i.postimg.cc/Ss9ZBCJb/wedding-ceremony-of-the-newlyweds-on-the-pier.jpg" alt="Memory 2" />
+            </div>
+            <div class="single-photo-card">
+                <img src="https://i.postimg.cc/zfs7FvpP/b-s-samples-skigoweddingstories-0134.jpg" alt="Memory 3" />
+            </div>
+            <div class="single-photo-card">
+                <img src="https://i.postimg.cc/gkgKBNNJ/Best-Wedding-Photos-2025-Stephen-Walker187-800x1200.jpg" alt="Memory 4" />
+            </div>
+            <div class="single-photo-card">
+                <img src="https://i.postimg.cc/1t10NT5D/black-and-white-wedding-photos-bailey-morris-wedding-photography-scaled.jpg" alt="Memory 5" />
+            </div>
+            <div class="single-photo-card">
+                <img src="https://i.postimg.cc/VLkqMX14/Kyle-Loves-Tori-Ethan-Jacqueline-028.jpg" alt="Memory 6" />
+            </div>
+        </div>
+    </section>
+
+    <!-- ၆။ လမ်းညွှန်မြေပုံ နှင့် မင်္ဂလာလက်ဖွဲ့ -->
+    <section style="background-color: var(--bg-blue-tint); border-top: 1px solid rgba(59, 118, 168, 0.2);">
+        <div class="en-header">Location &amp; Wedding Gift</div>
+        <h2 style="font-size: 20px; color: var(--blue-deep); margin-top: 4px;">ခန်းမတည်နေရာ လမ်းညွှန်</h2>
+        <p style="font-size: 14.5px; color: var(--text-muted); margin-top: 8px;">သီရိရတနာခန်းမ သို့ လွယ်ကူစွာ လာရောက်နိုင်ရန်</p>
+
+        <a href="https://maps.app.goo.gl/veSEJSiswEQAN4B76" target="_blank" rel="noopener noreferrer" class="btn-blue">
+            📍 Google Map တွင် ကြည့်ရှုရန်
+        </a>
+
+        <div class="ornament" style="margin: 35px 0 20px;">❖ ❧ ❖</div>
+
+        <h3 style="font-size: 18px; color: var(--blue-deep);">မင်္ဂလာလက်ဖွဲ့ ပေးပို့လိုပါက</h3>
+        <p style="font-size: 14px; color: var(--text-muted); margin-top: 5px;">Send Your Love &amp; Blessings via KBZ Pay</p>
+
+        <div class="qr-card">
+            <div style="font-weight: 700; color: #0054A6; margin-bottom: 10px; font-size: 16px;">KBZ PAY</div>
+            <img src="https://i.postimg.cc/XNHcgyTD/1796132129823.jpg" alt="KBZ Pay QR Code" />
+        </div>
+    </section>
+
+    <footer>
+        <div style="font-family: 'Great Vibes', cursive; font-size: 26px; color: var(--blue-deep);">
+            Thank You For Your Presence
+        </div>
+        <p style="margin-top: 5px;">ကြွရောက်ချီးမြှင့်မှုအတွက် အထူးကျေးဇူးတင်ရှိပါသည်</p>
+    </footer>
+
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
