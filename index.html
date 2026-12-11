@@ -64,6 +64,41 @@
             cursor: pointer;
         }
 
+        /* Inline Music Control Below Main Photo */
+        .music-bar-wrap {
+            margin-top: 18px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .music-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            border-radius: 999px;
+            background: #FFFFFF;
+            color: var(--blue-deep);
+            border: 1.5px solid var(--blue-mid);
+            box-shadow: 0 5px 14px rgba(30, 77, 123, 0.12);
+            font-family: 'Padauk', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .music-pill-btn:hover {
+            background: var(--bg-blue-tint);
+            border-color: var(--gold-accent);
+        }
+
+        .music-pill-btn.muted {
+            background: #EBF2F8;
+            color: var(--text-muted);
+            border-color: #9BB4CC;
+        }
+
         /* Cover Scroll Screen */
         #scroll-cover {
             position: fixed;
@@ -189,7 +224,7 @@
         .hero-photo-frame {
             width: 100%;
             max-width: 520px;
-            margin: 24px auto;
+            margin: 24px auto 12px;
             border-radius: 24px;
             padding: 7px;
             background: linear-gradient(135deg, var(--gold-accent), #F6E29C, var(--blue-mid));
@@ -471,6 +506,14 @@
             <img src="/main.jpg" alt="Couple Main Photo" />
         </div>
 
+        <!-- Main Photo အောက်နားက သီချင်း ဖွင့်/ပိတ် ခလုတ် -->
+        <div class="music-bar-wrap">
+            <button id="inline-music-toggle" class="music-pill-btn" type="button">
+                <span id="inline-music-icon">🔊</span>
+                <span id="inline-music-label">သီချင်း ဖွင့်ထားသည် (ပိတ်ရန်နှိပ်ပါ)</span>
+            </button>
+        </div>
+
         <div class="save-date-box">
             <div class="en-header">Save The Date</div>
             <div class="date-big">01 . 11 . 2027</div>
@@ -615,6 +658,49 @@
 
 </div>
 
+<script>
+    (function () {
+        const audio = document.getElementById('bg-music');
+        const inlineBtn = document.getElementById('inline-music-toggle');
+        const inlineIcon = document.getElementById('inline-music-icon');
+        const inlineLabel = document.getElementById('inline-music-label');
+        const floatingBtn = document.getElementById('music-toggle');
+
+        if (!audio || !inlineBtn) return;
+
+        function syncMusicUI() {
+            const isPaused = audio.paused;
+            if (isPaused) {
+                inlineBtn.classList.add('muted');
+                if (inlineIcon) inlineIcon.textContent = '🔇';
+                if (inlineLabel) inlineLabel.textContent = 'သီချင်း ပိတ်ထားသည် (ဖွင့်ရန်နှိပ်ပါ)';
+            } else {
+                inlineBtn.classList.remove('muted');
+                if (inlineIcon) inlineIcon.textContent = '🔊';
+                if (inlineLabel) inlineLabel.textContent = 'သီချင်း ဖွင့်ထားသည် (ပိတ်ရန်နှိပ်ပါ)';
+            }
+        }
+
+        inlineBtn.addEventListener('click', function () {
+            if (audio.paused) {
+                audio.play().catch(function () {});
+            } else {
+                audio.pause();
+            }
+            setTimeout(syncMusicUI, 60);
+        });
+
+        audio.addEventListener('play', syncMusicUI);
+        audio.addEventListener('pause', syncMusicUI);
+        if (floatingBtn) {
+            floatingBtn.addEventListener('click', function () {
+                setTimeout(syncMusicUI, 80);
+            });
+        }
+
+        setTimeout(syncMusicUI, 300);
+    })();
+</script>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>
