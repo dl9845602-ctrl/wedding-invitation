@@ -3,19 +3,20 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>မင်္ဂလာဖိတ်ကြားလွှာ | Htet Min Maw &amp; Nan Nay Chi Kyaw</title>
+    <title>မင်္ဂလာဖိတ်ကြားလွှာ | Lavender Mist &amp; Silver</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Great+Vibes&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Great+Vibes&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
     <style>
         :root {
-            --bg-blue-soft: #F3F8FD;
-            --bg-blue-tint: #E6F0FA;
-            --blue-deep: #1E4D7B;
-            --blue-mid: #3B76A8;
-            --gold-accent: #C59B27;
-            --text-dark: #1F3244;
-            --text-muted: #526B82;
+            --bg-lavender-soft: #F7F5FA;
+            --bg-lavender-tint: #ECE7F4;
+            --lavender-deep: #4A3F63;
+            --lavender-mid: #8B7DA8;
+            --silver-accent: #9AA5B4;
+            --silver-light: #F4F1F8;
+            --text-dark: #251F33;
+            --text-muted: #5F5675;
         }
 
         * {
@@ -26,7 +27,7 @@
 
         body {
             font-family: 'Padauk', sans-serif;
-            background-color: #DCE9F5;
+            background-color: #E7E2F0;
             color: var(--text-dark);
             line-height: 1.9;
             overflow-x: hidden;
@@ -37,9 +38,9 @@
             width: 100%;
             max-width: 960px;
             margin: 0 auto;
-            background-color: var(--bg-blue-soft);
+            background-color: var(--bg-lavender-soft);
             min-height: 100vh;
-            box-shadow: 0 12px 45px rgba(30, 77, 123, 0.16);
+            box-shadow: 0 12px 45px rgba(74, 63, 99, 0.15);
             position: relative;
             overflow: hidden;
         }
@@ -53,10 +54,10 @@
             width: 50px;
             height: 50px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--blue-deep), var(--blue-mid));
+            background: linear-gradient(135deg, var(--lavender-deep), var(--lavender-mid));
             color: #FFFFFF;
-            border: 2px solid var(--gold-accent);
-            box-shadow: 0 6px 18px rgba(30, 77, 123, 0.35);
+            border: 2px solid #D8DCE3;
+            box-shadow: 0 6px 18px rgba(74, 63, 99, 0.3);
             font-size: 19px;
             display: flex;
             align-items: center;
@@ -78,9 +79,9 @@
             padding: 10px 22px;
             border-radius: 999px;
             background: #FFFFFF;
-            color: var(--blue-deep);
-            border: 1.5px solid var(--blue-mid);
-            box-shadow: 0 5px 14px rgba(30, 77, 123, 0.12);
+            color: var(--lavender-deep);
+            border: 1.5px solid var(--lavender-mid);
+            box-shadow: 0 5px 14px rgba(74, 63, 99, 0.12);
             font-family: 'Padauk', sans-serif;
             font-size: 14px;
             font-weight: 700;
@@ -88,9 +89,9 @@
         }
 
         .music-pill-btn.muted {
-            background: #EBF2F8;
+            background: #EFEBF5;
             color: var(--text-muted);
-            border-color: #9BB4CC;
+            border-color: #B9AFC9;
         }
 
         /* Cover Scroll Screen */
@@ -99,7 +100,7 @@
             inset: 0;
             width: 100vw;
             height: 100vh;
-            background: radial-gradient(circle at center, #FFFFFF 0%, #E1EFFB 100%);
+            background: radial-gradient(circle at center, #FFFFFF 0%, #EAE4F3 100%);
             z-index: 1000;
             display: flex;
             flex-direction: column;
@@ -108,7 +109,7 @@
             text-align: center;
             padding: 32px 20px;
             transition: opacity 0.4s ease, visibility 0.4s ease;
-            border: 8px double var(--blue-mid);
+            border: 8px double var(--lavender-mid);
         }
 
         #scroll-cover.opened {
@@ -119,27 +120,28 @@
 
         .royal-crest {
             font-size: 36px;
-            color: var(--gold-accent);
+            color: var(--lavender-mid);
             margin-bottom: 8px;
         }
 
         .cover-subtitle {
-            font-family: 'Cormorant Garamond', serif;
+            font-family: 'Cinzel', 'Cormorant Garamond', serif;
             letter-spacing: 3px;
             font-size: 14px;
-            color: var(--blue-mid);
+            color: var(--lavender-deep);
             text-transform: uppercase;
             margin-bottom: 14px;
+            font-weight: 700;
         }
 
         /* Premium Couple Name Styling (Cover & Hero) */
         .couple-script-names {
             font-family: 'Alex Brush', 'Great Vibes', cursive;
             font-size: clamp(44px, 7.5vw, 66px);
-            color: var(--blue-deep);
+            color: var(--lavender-deep);
             line-height: 1.22;
             letter-spacing: 0.5px;
-            text-shadow: 0 2px 10px rgba(30, 77, 123, 0.12);
+            text-shadow: 0 2px 10px rgba(74, 63, 99, 0.12);
             margin: 14px 0;
         }
 
@@ -153,7 +155,7 @@
             font-family: 'Cormorant Garamond', serif;
             font-style: italic;
             font-size: 28px;
-            color: var(--gold-accent);
+            color: var(--lavender-mid);
             margin: 4px 0;
             line-height: 1.2;
         }
@@ -170,13 +172,13 @@
             min-width: 210px;
             padding: 0 24px;
             height: 48px;
-            background: linear-gradient(90deg, #1E4D7B 0%, #4A89C2 20%, #DDF0FF 50%, #4A89C2 80%, #1E4D7B 100%);
+            background: linear-gradient(90deg, #4A3F63 0%, #8B7DA8 25%, #E6E9F0 50%, #8B7DA8 75%, #4A3F63 100%);
             border-radius: 25px;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 8px 20px rgba(30, 77, 123, 0.3);
-            border: 2px solid var(--gold-accent);
+            box-shadow: 0 8px 20px rgba(74, 63, 99, 0.25);
+            border: 2px solid #D5DAE2;
             color: #FFFFFF;
             text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
             font-weight: 700;
@@ -198,7 +200,7 @@
         }
 
         .ornament {
-            color: var(--gold-accent);
+            color: var(--lavender-mid);
             font-size: 20px;
             margin: 10px 0;
             letter-spacing: 6px;
@@ -206,17 +208,18 @@
 
         /* Hero Section */
         .hero {
-            background: linear-gradient(to bottom, #E3F0FC, var(--bg-blue-soft));
+            background: linear-gradient(to bottom, #EAE5F3, var(--bg-lavender-soft));
             padding-top: 60px;
-            border-bottom: 1px solid rgba(59, 118, 168, 0.2);
+            border-bottom: 1px solid rgba(139, 125, 168, 0.25);
         }
 
         .en-header {
-            font-family: 'Cormorant Garamond', serif;
+            font-family: 'Cinzel', 'Cormorant Garamond', serif;
             font-size: 14px;
             letter-spacing: 3px;
-            color: var(--blue-mid);
+            color: var(--lavender-mid);
             text-transform: uppercase;
+            font-weight: 700;
         }
 
         .hero-names {
@@ -230,8 +233,8 @@
             margin: 24px auto 12px;
             border-radius: 24px;
             padding: 7px;
-            background: linear-gradient(135deg, var(--gold-accent), #F6E29C, var(--blue-mid));
-            box-shadow: 0 12px 28px rgba(30, 77, 123, 0.14);
+            background: linear-gradient(135deg, var(--lavender-mid), #E2E6ED, var(--lavender-deep));
+            box-shadow: 0 12px 28px rgba(74, 63, 99, 0.14);
         }
 
         .hero-photo-frame img {
@@ -248,10 +251,10 @@
         }
 
         .save-date-box .date-big {
-            font-family: 'Cormorant Garamond', serif;
+            font-family: 'Cinzel', 'Cormorant Garamond', serif;
             font-size: clamp(28px, 4vw, 36px);
-            font-weight: 600;
-            color: var(--blue-deep);
+            font-weight: 700;
+            color: var(--lavender-deep);
             letter-spacing: 2px;
         }
 
@@ -265,17 +268,17 @@
             max-width: 720px;
             margin: 0 auto;
             padding: 40px 26px;
-            border: 2px solid var(--blue-mid);
-            outline: 1px solid var(--gold-accent);
-            outline-offset: -6px;
+            border: 2px solid var(--lavender-mid);
+            outline: 1.5px solid #CFD5DF;
+            outline-offset: -7px;
             border-radius: 12px;
-            box-shadow: 0 6px 20px rgba(30, 77, 123, 0.08);
+            box-shadow: 0 6px 20px rgba(74, 63, 99, 0.08);
         }
 
         .royal-heading {
             font-size: clamp(20px, 3vw, 24px);
             font-weight: 700;
-            color: var(--blue-deep);
+            color: var(--lavender-deep);
             margin-bottom: 16px;
         }
 
@@ -286,10 +289,10 @@
         }
 
         .couple-title {
-            font-family: 'Cormorant Garamond', serif;
+            font-family: 'Cinzel', 'Cormorant Garamond', serif;
             font-size: 24px;
-            font-weight: 600;
-            color: var(--blue-mid);
+            font-weight: 700;
+            color: var(--lavender-deep);
             margin: 6px 0 16px;
         }
 
@@ -302,9 +305,9 @@
 
         /* Event Details */
         .event-section {
-            background-color: var(--bg-blue-tint);
-            border-top: 1px solid rgba(59, 118, 168, 0.2);
-            border-bottom: 1px solid rgba(59, 118, 168, 0.2);
+            background-color: var(--bg-lavender-tint);
+            border-top: 1px solid rgba(139, 125, 168, 0.25);
+            border-bottom: 1px solid rgba(139, 125, 168, 0.25);
         }
 
         .detail-item {
@@ -313,7 +316,7 @@
 
         .detail-label {
             font-size: 13px;
-            color: var(--blue-mid);
+            color: var(--lavender-mid);
             font-weight: 700;
             letter-spacing: 1px;
         }
@@ -321,7 +324,7 @@
         .detail-value {
             font-size: 19px;
             font-weight: 700;
-            color: var(--blue-deep);
+            color: var(--lavender-deep);
             margin-top: 4px;
         }
 
@@ -336,16 +339,16 @@
 
         .time-box {
             background: #FFFFFF;
-            border: 1.5px solid var(--blue-mid);
+            border: 1.5px solid var(--lavender-mid);
             border-radius: 10px;
             padding: 14px 8px;
         }
 
         .time-num {
-            font-family: 'Cormorant Garamond', serif;
+            font-family: 'Cinzel', 'Cormorant Garamond', serif;
             font-size: clamp(24px, 4vw, 32px);
             font-weight: 700;
-            color: var(--blue-deep);
+            color: var(--lavender-deep);
             display: block;
         }
 
@@ -367,8 +370,8 @@
             background: #FFFFFF;
             padding: 8px;
             border-radius: 18px;
-            border: 1px solid rgba(59, 118, 168, 0.25);
-            box-shadow: 0 8px 20px rgba(30, 77, 123, 0.09);
+            border: 1px solid rgba(139, 125, 168, 0.3);
+            box-shadow: 0 8px 20px rgba(74, 63, 99, 0.08);
         }
 
         .single-photo-card img {
@@ -386,35 +389,36 @@
             margin: 0 auto;
             padding: 32px 24px;
             border-radius: 18px;
-            border: 1.5px solid var(--blue-mid);
-            box-shadow: 0 8px 24px rgba(30, 77, 123, 0.09);
+            border: 1.5px solid var(--lavender-mid);
+            box-shadow: 0 8px 24px rgba(74, 63, 99, 0.08);
         }
 
-        .btn-gold {
+        .btn-silver-lavender {
             display: inline-block;
             margin-top: 18px;
             padding: 13px 30px;
-            background: linear-gradient(135deg, #B5891B, var(--gold-accent));
+            background: linear-gradient(135deg, var(--lavender-mid), #6E618C);
             color: #FFFFFF;
             text-decoration: none;
             border-radius: 30px;
+            border: 1.5px solid #DCE1E8;
             font-size: 14.5px;
             font-weight: 700;
-            box-shadow: 0 5px 16px rgba(197, 155, 39, 0.35);
+            box-shadow: 0 5px 16px rgba(139, 125, 168, 0.32);
         }
 
         /* Map & Gift Section */
-        .btn-blue {
+        .btn-lavender-deep {
             display: inline-block;
             margin-top: 15px;
             padding: 12px 28px;
-            background: linear-gradient(135deg, var(--blue-deep), var(--blue-mid));
+            background: linear-gradient(135deg, var(--lavender-deep), var(--lavender-mid));
             color: #FFFFFF;
             text-decoration: none;
             border-radius: 30px;
             font-size: 14px;
             font-weight: 700;
-            box-shadow: 0 4px 15px rgba(30, 77, 123, 0.28);
+            box-shadow: 0 4px 15px rgba(74, 63, 99, 0.25);
         }
 
         .qr-card {
@@ -423,8 +427,8 @@
             margin: 22px auto 0;
             padding: 18px;
             border-radius: 16px;
-            border: 1.5px solid var(--blue-mid);
-            box-shadow: 0 8px 24px rgba(30, 77, 123, 0.08);
+            border: 1.5px solid var(--lavender-mid);
+            box-shadow: 0 8px 24px rgba(74, 63, 99, 0.08);
         }
 
         .qr-card img {
@@ -438,7 +442,7 @@
             text-align: center;
             font-size: 13px;
             color: var(--text-muted);
-            background-color: #DCEAF7;
+            background-color: #E7E2F0;
         }
 
         /* Tablet & Laptop Breakpoint */
@@ -483,9 +487,9 @@
         <p style="font-size: 15px; color: var(--text-muted);">မင်္ဂလာအခါတော်ပေး ဖိတ်ကြားလွှာ</p>
 
         <div class="couple-script-names">
-            <span class="name-line">Htet Min Maw</span>
+            <span class="name-line">Groom Name</span>
             <span class="amp-symbol">&amp;</span>
-            <span class="name-line">Nan Nay Chi Kyaw</span>
+            <span class="name-line">Bride Name</span>
         </div>
 
         <div class="scroll-btn" id="open-scroll-btn">
@@ -500,9 +504,9 @@
         <div class="ornament">~ ❖ ~</div>
 
         <div class="couple-script-names hero-names">
-            <span class="name-line">Htet Min Maw</span>
+            <span class="name-line">Groom Name</span>
             <span class="amp-symbol">&amp;</span>
-            <span class="name-line">Nan Nay Chi Kyaw</span>
+            <span class="name-line">Bride Name</span>
         </div>
 
         <div class="hero-photo-frame">
@@ -520,7 +524,7 @@
         <div class="save-date-box">
             <div class="en-header">Save The Date</div>
             <div class="date-big">01 . 11 . 2027</div>
-            <p style="font-size: 15px; color: var(--text-muted);">သီရိရတနာခန်းမ</p>
+            <p style="font-size: 15px; color: var(--text-muted);">မင်္ဂလာခန်းမ အမည်ထည့်ရန်</p>
         </div>
     </section>
 
@@ -531,18 +535,18 @@
             <div class="ornament">❖ ❧ ❖</div>
 
             <div class="parents-block">
-                <strong>ဦးကျော်ဠေး + ဒေါ်မီမီထား</strong><br />
+                <strong>သတို့သား မိဘအမည်များ</strong><br />
                 တို့၏ ချစ်လှစွာသော သားရတနာ
             </div>
-            <div class="couple-title">Htet Min Maw</div>
+            <div class="couple-title">Groom Name</div>
 
-            <div style="color: var(--blue-deep); font-weight: bold; margin: 8px 0;">နှင့်</div>
+            <div style="color: var(--lavender-deep); font-weight: bold; margin: 8px 0;">နှင့်</div>
 
             <div class="parents-block">
-                <strong>ဦးလှဝင်း + ဒေါ်ကေသီနွယ်</strong><br />
+                <strong>သတို့သမီး မိဘအမည်များ</strong><br />
                 တို့၏ ချစ်လှစွာသော သမီးရတနာ
             </div>
-            <div class="couple-title">Nan Nay Chi Kyaw</div>
+            <div class="couple-title">Bride Name</div>
 
             <div class="ornament">• • •</div>
 
@@ -559,7 +563,7 @@
     <!-- ၄။ အခမ်းအနား အချိန်၊ နေရာ နှင့် Countdown -->
     <section class="event-section">
         <div class="en-header">Wedding Ceremony</div>
-        <h2 style="font-size: 22px; color: var(--blue-deep); margin-top: 5px;">မင်္ဂလာအခမ်းအနား အစီအစဉ်</h2>
+        <h2 style="font-size: 22px; color: var(--lavender-deep); margin-top: 5px;">မင်္ဂလာအခမ်းအနား အစီအစဉ်</h2>
         <div class="ornament">~ ❖ ~</div>
 
         <div class="detail-item">
@@ -575,7 +579,7 @@
 
         <div class="detail-item">
             <div class="detail-label">မင်္ဂလာခန်းမ (VENUE)</div>
-            <div class="detail-value">သီရိရတနာခန်းမ</div>
+            <div class="detail-value">မင်္ဂလာခန်းမ အမည်ထည့်ရန်</div>
         </div>
 
         <!-- Live Countdown -->
@@ -593,7 +597,7 @@
     <!-- ၅။ အမှတ်တရ ပုံရိပ်များ -->
     <section>
         <div class="en-header">Our Sweet Memories</div>
-        <h2 style="font-size: 21px; color: var(--blue-deep); margin-top: 4px;">အမှတ်တရ ပုံရိပ်လွှာများ</h2>
+        <h2 style="font-size: 21px; color: var(--lavender-deep); margin-top: 4px;">အမှတ်တရ ပုံရိပ်လွှာများ</h2>
         <div class="ornament">~ ❖ ~</div>
 
         <div class="gallery-list">
@@ -619,31 +623,31 @@
     <section style="padding-top: 10px; padding-bottom: 50px;">
         <div class="rsvp-card">
             <div class="en-header">Kindly Respond</div>
-            <h2 style="font-size: 21px; color: var(--blue-deep); margin-top: 4px;">တက်ရောက်မည့်စာရင်း ပေးသွင်းရန်</h2>
+            <h2 style="font-size: 21px; color: var(--lavender-deep); margin-top: 4px;">တက်ရောက်မည့်စာရင်း ပေးသွင်းရန်</h2>
             <div class="ornament">❖ ❧ ❖</div>
             <p style="font-size: 14.5px; color: var(--text-muted); margin-top: 6px;">
                 မင်္ဂလာအခမ်းအနားသို့ ကြွရောက်ချီးမြှင့်မည့် လူကြီးမင်းများအနေဖြင့်<br />
                 အောက်ပါခလုတ်မှတစ်ဆင့် စာရင်းပေးသွင်းပေးပါရန် မေတ္တာရပ်ခံအပ်ပါသည်။
             </p>
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLScJY7ZsX3CKdTzEnNOYJcpep29b7fEcWyzv6yTAUWdP40snGw/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-gold">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScJY7ZsX3CKdTzEnNOYJcpep29b7fEcWyzv6yTAUWdP40snGw/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn-silver-lavender">
                 ✉️ တက်ရောက်မည့်စာရင်း ဖြည့်ရန် (RSVP)
             </a>
         </div>
     </section>
 
     <!-- ၇။ လမ်းညွှန်မြေပုံ နှင့် မင်္ဂလာလက်ဖွဲ့ -->
-    <section style="background-color: var(--bg-blue-tint); border-top: 1px solid rgba(59, 118, 168, 0.2);">
+    <section style="background-color: var(--bg-lavender-tint); border-top: 1px solid rgba(139, 125, 168, 0.25);">
         <div class="en-header">Location &amp; Wedding Gift</div>
-        <h2 style="font-size: 21px; color: var(--blue-deep); margin-top: 4px;">ခန်းမတည်နေရာ လမ်းညွှန်</h2>
-        <p style="font-size: 14.5px; color: var(--text-muted); margin-top: 8px;">သီရိရတနာခန်းမ သို့ လွယ်ကူစွာ လာရောက်နိုင်ရန်</p>
+        <h2 style="font-size: 21px; color: var(--lavender-deep); margin-top: 4px;">ခန်းမတည်နေရာ လမ်းညွှန်</h2>
+        <p style="font-size: 14.5px; color: var(--text-muted); margin-top: 8px;">မင်္ဂလာခန်းမသို့ လွယ်ကူစွာ လာရောက်နိုင်ရန်</p>
 
-        <a href="https://maps.app.goo.gl/veSEJSiswEQAN4B76" target="_blank" rel="noopener noreferrer" class="btn-blue">
+        <a href="https://maps.app.goo.gl/veSEJSiswEQAN4B76" target="_blank" rel="noopener noreferrer" class="btn-lavender-deep">
             📍 Google Map တွင် ကြည့်ရှုရန်
         </a>
 
         <div class="ornament" style="margin: 35px 0 20px;">❖ ❧ ❖</div>
 
-        <h3 style="font-size: 19px; color: var(--blue-deep);">မင်္ဂလာလက်ဖွဲ့ ပေးပို့လိုပါက</h3>
+        <h3 style="font-size: 19px; color: var(--lavender-deep);">မင်္ဂလာလက်ဖွဲ့ ပေးပို့လိုပါက</h3>
         <p style="font-size: 14px; color: var(--text-muted); margin-top: 5px;">Send Your Love &amp; Blessings via KBZ Pay</p>
 
         <div class="qr-card">
@@ -653,7 +657,7 @@
     </section>
 
     <footer>
-        <div style="font-family: 'Alex Brush', 'Great Vibes', cursive; font-size: 34px; color: var(--blue-deep);">
+        <div style="font-family: 'Alex Brush', 'Great Vibes', cursive; font-size: 34px; color: var(--lavender-deep);">
             Thank You For Your Presence
         </div>
         <p style="margin-top: 5px;">ကြွရောက်ချီးမြှင့်မှုအတွက် အထူးကျေးဇူးတင်ရှိပါသည်</p>
