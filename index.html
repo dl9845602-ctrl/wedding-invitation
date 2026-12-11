@@ -44,83 +44,6 @@
             overflow: hidden;
         }
 
-        /* Premium Floating Sparkles / Petals Overlay */
-        .sparkle-layer {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 500;
-            overflow: hidden;
-        }
-
-        .sparkle-dot {
-            position: absolute;
-            top: -16px;
-            border-radius: 50%;
-            background: radial-gradient(circle, #FFF3B0 0%, #D4AF37 70%, transparent 100%);
-            opacity: 0;
-            animation: sparkleFall linear infinite;
-        }
-
-        @keyframes sparkleFall {
-            0% {
-                transform: translateY(-10px) translateX(0px) scale(0.7);
-                opacity: 0;
-            }
-            15% {
-                opacity: 0.75;
-            }
-            85% {
-                opacity: 0.65;
-            }
-            100% {
-                transform: translateY(105vh) translateX(28px) scale(1.1);
-                opacity: 0;
-            }
-        }
-
-        /* Smooth Fade-Up Keyframes */
-        @keyframes fadeUpSmooth {
-            from {
-                opacity: 0;
-                transform: translateY(24px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes floatSoft {
-            0%, 100% {
-                transform: translateY(0px);
-            }
-            50% {
-                transform: translateY(-6px);
-            }
-        }
-
-        .anim-hero-enter {
-            animation: fadeUpSmooth 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
-
-        .anim-float {
-            animation: floatSoft 3.6s ease-in-out infinite;
-        }
-
-        /* Scroll Reveal Elements */
-        .reveal-item {
-            opacity: 0;
-            transform: translateY(26px);
-            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-            will-change: opacity, transform;
-        }
-
-        .reveal-item.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
         /* Floating Music Button */
         #music-toggle {
             position: fixed;
@@ -162,13 +85,6 @@
             font-size: 14px;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.25s ease;
-        }
-
-        .music-pill-btn:hover {
-            background: var(--bg-blue-tint);
-            border-color: var(--gold-accent);
-            transform: translateY(-1px);
         }
 
         .music-pill-btn.muted {
@@ -191,7 +107,7 @@
             align-items: center;
             text-align: center;
             padding: 32px 20px;
-            transition: opacity 0.9s ease, visibility 0.9s ease, transform 0.9s ease;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
             border: 8px double var(--blue-mid);
         }
 
@@ -199,14 +115,12 @@
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
-            transform: scale(1.03);
         }
 
         .royal-crest {
             font-size: 36px;
             color: var(--gold-accent);
             margin-bottom: 8px;
-            animation: floatSoft 3s ease-in-out infinite;
         }
 
         .cover-subtitle {
@@ -232,7 +146,6 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            animation: pulse 2s infinite;
         }
 
         .scroll-graphic {
@@ -257,11 +170,6 @@
             font-size: 13px;
             color: var(--text-muted);
             letter-spacing: 1px;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.06); }
         }
 
         /* Main Invitation Sections */
@@ -318,11 +226,6 @@
             object-fit: cover;
             border-radius: 18px;
             display: block;
-            transition: transform 0.7s ease;
-        }
-
-        .hero-photo-frame:hover img {
-            transform: scale(1.02);
         }
 
         .save-date-box {
@@ -421,12 +324,6 @@
             border: 1.5px solid var(--blue-mid);
             border-radius: 10px;
             padding: 14px 8px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .time-box:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 14px rgba(30, 77, 123, 0.12);
         }
 
         .time-num {
@@ -457,7 +354,6 @@
             border-radius: 18px;
             border: 1px solid rgba(59, 118, 168, 0.25);
             box-shadow: 0 8px 20px rgba(30, 77, 123, 0.09);
-            overflow: hidden;
         }
 
         .single-photo-card img {
@@ -466,11 +362,6 @@
             object-fit: cover;
             border-radius: 12px;
             display: block;
-            transition: transform 0.65s ease;
-        }
-
-        .single-photo-card:hover img {
-            transform: scale(1.03);
         }
 
         /* RSVP Card */
@@ -495,12 +386,6 @@
             font-size: 14.5px;
             font-weight: 700;
             box-shadow: 0 5px 16px rgba(197, 155, 39, 0.35);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .btn-gold:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(197, 155, 39, 0.45);
         }
 
         /* Map & Gift Section */
@@ -515,12 +400,6 @@
             font-size: 14px;
             font-weight: 700;
             box-shadow: 0 4px 15px rgba(30, 77, 123, 0.28);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .btn-blue:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 7px 18px rgba(30, 77, 123, 0.36);
         }
 
         .qr-card {
@@ -574,16 +453,6 @@
 </head>
 <body>
 
-<!-- ရွှေရောင်အမှုန်လေးများ ညင်ညင်သာသာ ကျလာသည့် Effect -->
-<div class="sparkle-layer" aria-hidden="true">
-    <span class="sparkle-dot" style="left: 10%; width: 7px; height: 7px; animation-duration: 9s; animation-delay: 0s;"></span>
-    <span class="sparkle-dot" style="left: 24%; width: 5px; height: 5px; animation-duration: 11s; animation-delay: 2s;"></span>
-    <span class="sparkle-dot" style="left: 42%; width: 8px; height: 8px; animation-duration: 10s; animation-delay: 4s;"></span>
-    <span class="sparkle-dot" style="left: 61%; width: 6px; height: 6px; animation-duration: 12s; animation-delay: 1.5s;"></span>
-    <span class="sparkle-dot" style="left: 78%; width: 7px; height: 7px; animation-duration: 9.5s; animation-delay: 3.5s;"></span>
-    <span class="sparkle-dot" style="left: 90%; width: 5px; height: 5px; animation-duration: 11.5s; animation-delay: 5s;"></span>
-</div>
-
 <audio id="bg-music" loop preload="auto">
     <source src="/wedding-song.mp3" type="audio/mpeg" />
 </audio>
@@ -612,28 +481,28 @@
 
     <!-- ၂။ ပင်မ ဖိတ်စာမျက်နှာ -->
     <section class="hero">
-        <div class="en-header anim-hero-enter">Together With Their Families</div>
-        <div class="ornament anim-hero-enter">~ ❖ ~</div>
+        <div class="en-header">Together With Their Families</div>
+        <div class="ornament">~ ❖ ~</div>
 
-        <div class="hero-names anim-hero-enter">
+        <div class="hero-names">
             Htet Min Maw<br />
             <span style="font-size: 24px; color: var(--gold-accent);">&amp;</span><br />
             Nan Nay Chi Kyaw
         </div>
 
-        <div class="hero-photo-frame anim-hero-enter">
+        <div class="hero-photo-frame">
             <img src="/main.jpg" alt="Couple Main Photo" />
         </div>
 
         <!-- Main Photo အောက်နားက သီချင်း ဖွင့်/ပိတ် ခလုတ် -->
-        <div class="music-bar-wrap anim-hero-enter">
+        <div class="music-bar-wrap">
             <button id="inline-music-toggle" class="music-pill-btn" type="button">
                 <span id="inline-music-icon">🔊</span>
                 <span id="inline-music-label">သီချင်း ဖွင့်ထားသည် (ပိတ်ရန်နှိပ်ပါ)</span>
             </button>
         </div>
 
-        <div class="save-date-box anim-hero-enter">
+        <div class="save-date-box">
             <div class="en-header">Save The Date</div>
             <div class="date-big">01 . 11 . 2027</div>
             <p style="font-size: 15px; color: var(--text-muted);">သီရိရတနာခန်းမ</p>
@@ -642,7 +511,7 @@
 
     <!-- ၃။ နန်းဆန်သော မြန်မာမင်္ဂလာဖိတ်ကြားလွှာ စာသား -->
     <section class="formal-section">
-        <div class="formal-card reveal-item">
+        <div class="formal-card">
             <div class="royal-heading">မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ</div>
             <div class="ornament">❖ ❧ ❖</div>
 
@@ -674,62 +543,58 @@
 
     <!-- ၄။ အခမ်းအနား အချိန်၊ နေရာ နှင့် Countdown -->
     <section class="event-section">
-        <div class="reveal-item">
-            <div class="en-header">Wedding Ceremony</div>
-            <h2 style="font-size: 22px; color: var(--blue-deep); margin-top: 5px;">မင်္ဂလာအခမ်းအနား အစီအစဉ်</h2>
-            <div class="ornament">~ ❖ ~</div>
+        <div class="en-header">Wedding Ceremony</div>
+        <h2 style="font-size: 22px; color: var(--blue-deep); margin-top: 5px;">မင်္ဂလာအခမ်းအနား အစီအစဉ်</h2>
+        <div class="ornament">~ ❖ ~</div>
 
-            <div class="detail-item">
-                <div class="detail-label">မင်္ဂလာရက်မြတ် (DATE)</div>
-                <div class="detail-value">၂၀၂၇ ခုနှစ်၊ နိုဝင်ဘာလ (၁) ရက်</div>
-                <div style="font-size: 14px; color: var(--text-muted);">တနင်္လာနေ့ (1 . 11 . 2027)</div>
-            </div>
+        <div class="detail-item">
+            <div class="detail-label">မင်္ဂလာရက်မြတ် (DATE)</div>
+            <div class="detail-value">၂၀၂၇ ခုနှစ်၊ နိုဝင်ဘာလ (၁) ရက်</div>
+            <div style="font-size: 14px; color: var(--text-muted);">တနင်္လာနေ့ (1 . 11 . 2027)</div>
+        </div>
 
-            <div class="detail-item">
-                <div class="detail-label">မင်္ဂလာအချိန် (TIME)</div>
-                <div class="detail-value">နံနက် (၈:၀၀) နာရီ မှ မွန်းတည့် (၁၂:၀၀) နာရီ အထိ</div>
-            </div>
+        <div class="detail-item">
+            <div class="detail-label">မင်္ဂလာအချိန် (TIME)</div>
+            <div class="detail-value">နံနက် (၈:၀၀) နာရီ မှ မွန်းတည့် (၁၂:၀၀) နာရီ အထိ</div>
+        </div>
 
-            <div class="detail-item">
-                <div class="detail-label">မင်္ဂလာခန်းမ (VENUE)</div>
-                <div class="detail-value">သီရိရတနာခန်းမ</div>
-            </div>
+        <div class="detail-item">
+            <div class="detail-label">မင်္ဂလာခန်းမ (VENUE)</div>
+            <div class="detail-value">သီရိရတနာခန်းမ</div>
+        </div>
 
-            <!-- Live Countdown -->
-            <div style="margin-top: 30px;">
-                <div class="en-header">We Become Family In</div>
-                <div class="countdown-grid">
-                    <div class="time-box"><span class="time-num" id="days">00</span><span class="time-label">Days</span></div>
-                    <div class="time-box"><span class="time-num" id="hours">00</span><span class="time-label">Hours</span></div>
-                    <div class="time-box"><span class="time-num" id="mins">00</span><span class="time-label">Mins</span></div>
-                    <div class="time-box"><span class="time-num" id="secs">00</span><span class="time-label">Secs</span></div>
-                </div>
+        <!-- Live Countdown -->
+        <div style="margin-top: 30px;">
+            <div class="en-header">We Become Family In</div>
+            <div class="countdown-grid">
+                <div class="time-box"><span class="time-num" id="days">00</span><span class="time-label">Days</span></div>
+                <div class="time-box"><span class="time-num" id="hours">00</span><span class="time-label">Hours</span></div>
+                <div class="time-box"><span class="time-num" id="mins">00</span><span class="time-label">Mins</span></div>
+                <div class="time-box"><span class="time-num" id="secs">00</span><span class="time-label">Secs</span></div>
             </div>
         </div>
     </section>
 
     <!-- ၅။ အမှတ်တရ ပုံရိပ်များ -->
     <section>
-        <div class="reveal-item">
-            <div class="en-header">Our Sweet Memories</div>
-            <h2 style="font-size: 21px; color: var(--blue-deep); margin-top: 4px;">အမှတ်တရ ပုံရိပ်လွှာများ</h2>
-            <div class="ornament">~ ❖ ~</div>
-        </div>
+        <div class="en-header">Our Sweet Memories</div>
+        <h2 style="font-size: 21px; color: var(--blue-deep); margin-top: 4px;">အမှတ်တရ ပုံရိပ်လွှာများ</h2>
+        <div class="ornament">~ ❖ ~</div>
 
         <div class="gallery-list">
-            <div class="single-photo-card reveal-item">
+            <div class="single-photo-card">
                 <img src="/photo1.jpg" alt="Memory 1" />
             </div>
-            <div class="single-photo-card reveal-item">
+            <div class="single-photo-card">
                 <img src="/photo2.jpg" alt="Memory 2" />
             </div>
-            <div class="single-photo-card reveal-item">
+            <div class="single-photo-card">
                 <img src="/photo3.jpg" alt="Memory 3" />
             </div>
-            <div class="single-photo-card reveal-item">
+            <div class="single-photo-card">
                 <img src="/photo4.jpg" alt="Memory 4" />
             </div>
-            <div class="single-photo-card reveal-item">
+            <div class="single-photo-card">
                 <img src="/photo5.jpg" alt="Memory 5" />
             </div>
         </div>
@@ -737,7 +602,7 @@
 
     <!-- ၆။ တက်ရောက်မည့်သူ စာရင်းပေးသွင်းရန် (RSVP) -->
     <section style="padding-top: 10px; padding-bottom: 50px;">
-        <div class="rsvp-card reveal-item">
+        <div class="rsvp-card">
             <div class="en-header">Kindly Respond</div>
             <h2 style="font-size: 21px; color: var(--blue-deep); margin-top: 4px;">တက်ရောက်မည့်စာရင်း ပေးသွင်းရန်</h2>
             <div class="ornament">❖ ❧ ❖</div>
@@ -753,24 +618,22 @@
 
     <!-- ၇။ လမ်းညွှန်မြေပုံ နှင့် မင်္ဂလာလက်ဖွဲ့ -->
     <section style="background-color: var(--bg-blue-tint); border-top: 1px solid rgba(59, 118, 168, 0.2);">
-        <div class="reveal-item">
-            <div class="en-header">Location &amp; Wedding Gift</div>
-            <h2 style="font-size: 21px; color: var(--blue-deep); margin-top: 4px;">ခန်းမတည်နေရာ လမ်းညွှန်</h2>
-            <p style="font-size: 14.5px; color: var(--text-muted); margin-top: 8px;">သီရိရတနာခန်းမ သို့ လွယ်ကူစွာ လာရောက်နိုင်ရန်</p>
+        <div class="en-header">Location &amp; Wedding Gift</div>
+        <h2 style="font-size: 21px; color: var(--blue-deep); margin-top: 4px;">ခန်းမတည်နေရာ လမ်းညွှန်</h2>
+        <p style="font-size: 14.5px; color: var(--text-muted); margin-top: 8px;">သီရိရတနာခန်းမ သို့ လွယ်ကူစွာ လာရောက်နိုင်ရန်</p>
 
-            <a href="https://maps.app.goo.gl/veSEJSiswEQAN4B76" target="_blank" rel="noopener noreferrer" class="btn-blue">
-                📍 Google Map တွင် ကြည့်ရှုရန်
-            </a>
+        <a href="https://maps.app.goo.gl/veSEJSiswEQAN4B76" target="_blank" rel="noopener noreferrer" class="btn-blue">
+            📍 Google Map တွင် ကြည့်ရှုရန်
+        </a>
 
-            <div class="ornament" style="margin: 35px 0 20px;">❖ ❧ ❖</div>
+        <div class="ornament" style="margin: 35px 0 20px;">❖ ❧ ❖</div>
 
-            <h3 style="font-size: 19px; color: var(--blue-deep);">မင်္ဂလာလက်ဖွဲ့ ပေးပို့လိုပါက</h3>
-            <p style="font-size: 14px; color: var(--text-muted); margin-top: 5px;">Send Your Love &amp; Blessings via KBZ Pay</p>
+        <h3 style="font-size: 19px; color: var(--blue-deep);">မင်္ဂလာလက်ဖွဲ့ ပေးပို့လိုပါက</h3>
+        <p style="font-size: 14px; color: var(--text-muted); margin-top: 5px;">Send Your Love &amp; Blessings via KBZ Pay</p>
 
-            <div class="qr-card">
-                <div style="font-weight: 700; color: #0054A6; margin-bottom: 10px; font-size: 16px;">KBZ PAY</div>
-                <img src="/kpay.jpg" alt="KBZ Pay QR Code" />
-            </div>
+        <div class="qr-card">
+            <div style="font-weight: 700; color: #0054A6; margin-bottom: 10px; font-size: 16px;">KBZ PAY</div>
+            <img src="/kpay.jpg" alt="KBZ Pay QR Code" />
         </div>
     </section>
 
@@ -785,15 +648,15 @@
 
 <script>
     (function () {
-        /* ၁။ Main Photo အောက်နားက Music ခလုတ်ကို ချိတ်ဆက်ခြင်း */
         const audio = document.getElementById('bg-music');
         const inlineBtn = document.getElementById('inline-music-toggle');
         const inlineIcon = document.getElementById('inline-music-icon');
         const inlineLabel = document.getElementById('inline-music-label');
         const floatingBtn = document.getElementById('music-toggle');
 
+        if (!audio || !inlineBtn) return;
+
         function syncMusicUI() {
-            if (!audio || !inlineBtn) return;
             const isPaused = audio.paused;
             if (isPaused) {
                 inlineBtn.classList.add('muted');
@@ -806,46 +669,24 @@
             }
         }
 
-        if (audio && inlineBtn) {
-            inlineBtn.addEventListener('click', function () {
-                if (audio.paused) {
-                    audio.play().catch(function () {});
-                } else {
-                    audio.pause();
-                }
+        inlineBtn.addEventListener('click', function () {
+            if (audio.paused) {
+                audio.play().catch(function () {});
+            } else {
+                audio.pause();
+            }
+            setTimeout(syncMusicUI, 50);
+        });
+
+        audio.addEventListener('play', syncMusicUI);
+        audio.addEventListener('pause', syncMusicUI);
+        if (floatingBtn) {
+            floatingBtn.addEventListener('click', function () {
                 setTimeout(syncMusicUI, 60);
             });
-
-            audio.addEventListener('play', syncMusicUI);
-            audio.addEventListener('pause', syncMusicUI);
-            if (floatingBtn) {
-                floatingBtn.addEventListener('click', function () {
-                    setTimeout(syncMusicUI, 80);
-                });
-            }
-            setTimeout(syncMusicUI, 300);
         }
 
-        /* ၂။ Scroll ဆွဲချသည့်အခါ Card / ဓာတ်ပုံများ ညင်ညင်သာသာ ပေါ်လာစေခြင်း */
-        const revealEls = document.querySelectorAll('.reveal-item');
-        if ('IntersectionObserver' in window) {
-            const observer = new IntersectionObserver(function (entries) {
-                entries.forEach(function (entry) {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.12 });
-
-            revealEls.forEach(function (el) {
-                observer.observe(el);
-            });
-        } else {
-            revealEls.forEach(function (el) {
-                el.classList.add('is-visible');
-            });
-        }
+        setTimeout(syncMusicUI, 200);
     })();
 </script>
 <script type="module" src="/src/main.js"></script>
